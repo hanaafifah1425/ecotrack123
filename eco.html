@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoTrack — Track Your Waste, Change Your Habit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="eco.css" />
+    <link rel="stylesheet" href="eco.js" />
+</head>
+
+<body>
+    <!-- HALAMAN 1: SIGN IN -->
+    <section id="loginView" class="login-screen">
+        <div class="login-card">
+            <div class="brand-header">
+                <span class="brand-logo">🌱 EcoTrack</span>
+                <p class="tagline">Track Your Waste, Change Your Habit</p>
+            </div>
+
+            <h2>Masuk ke Akunmu</h2>
+            <p class="login-subtitle">
+                Catat jenis & berat sampah, pantau grafik analitik, dan capai target Eco Challenge harianmu.
+            </p>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="@gmail.com" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Masukkan password" required />
+                </div>
+
+                <p id="loginError" class="login-error hidden"></p>
+
+                <button type="submit" class="btn btn-primary btn-full">Sign In & Masuk Dashboard</button>
+            </form>
+
+            <div class="demo-hint">
+                <small>Akun login: <strong>ecotrack@gmail.com</strong> | Password: <strong>ecotrack</strong></small>
+            </div>
+        </div>
+    </section>
+
+    <!-- HALAMAN 2: DASHBOARD UTAMA (MUNCUL SETELAH LOGIN) -->
+    <div id="appView" class="app-wrapper hidden">
+        <header class="topbar">
+            <div class="container topbar-inner">
+                <div class="brand-left">
+                    <span class="brand-logo">🌱 EcoTrack</span>
+                    <span class="badge-soft">Personal Waste Management</span>
+                </div>
+
+                <div class="user-controls">
+                    <span id="userEmailDisplay" class="user-email"></span>
+                    <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Sign Out</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container main-content">
+            <!-- Ringkasan Utama -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Sampah Tercatat</span>
+                    <strong id="totalAllWeight" class="stat-value">0 g</strong>
+                    <small id="totalEntriesLabel">0 catatan tersimpan</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Sampah Hari Ini</span>
+                    <strong id="todayWeightDisplay" class="stat-value text-green">0 g</strong>
+                    <small id="todayDateDisplay"></small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Kategori Terbanyak</span>
+                    <strong id="topCategoryDisplay" class="stat-value text-amber">-</strong>
+                    <small id="topCategoryWeight">Belum ada data</small>
+                </div>
+            </section>
+
+            <!-- Grid Tengah: Waste Recording, Classification & Waste Analytics -->
+            <section class="workspace-grid">
+                <!-- Kolom Kiri: Waste Recording & Waste Classification -->
+                <div class="card">
+                    <div class="card-head">
+                        <span class="step-pill">Langkah 2 & 3</span>
+                        <h2>Waste Recording & Classification</h2>
+                        <p>Pilih kategori sampah dan masukkan beratnya. Sistem langsung menyimpan data.</p>
+                    </div>
+
+                    <form id="wasteForm" class="waste-form">
+                        <div class="form-group">
+                            <label for="wasteNote">Catatan Singkat Sampah</label>
+                            <input type="text" id="wasteNote" placeholder="Contoh: Sisa kulit buah, botol air mineral"
+                                required />
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="wasteCategory">Jenis Sampah (Classification)</label>
+                                <select id="wasteCategory" required>
+                                    <option value="Organik">🍃 Organik</option>
+                                    <option value="Plastik">🧴 Plastik</option>
+                                    <option value="Kertas">📄 Kertas</option>
+                                    <option value="Kaca">🫙 Kaca</option>
+                                    <option value="Logam">🥫 Logam</option>
+                                    <option value="Residu">🗑️ Residu</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="wasteWeight">Berat (gram)</label>
+                                <input type="number" id="wasteWeight" min="1" max="100000" placeholder="Contoh: 150"
+                                    required />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="wasteDate">Tanggal Pencatatan</label>
+                            <input type="date" id="wasteDate" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">+ Simpan Data Sampah</button>
+                    </form>
+
+                    <!-- Rekap Per Kategori -->
+                    <div class="classification-box">
+                        <h3>Rekap Per Kategori</h3>
+                        <div id="categoryBreakdown" class="category-list"></div>
+                    </div>
+
+                    <!-- Riwayat -->
+                    <div class="history-box">
+                        <div class="history-top">
+                            <h3>Riwayat Tersimpan</h3>
+                            <button type="button" id="clearHistoryBtn" class="btn-danger-text">Hapus Semua</button>
+                        </div>
+                        <ul id="historyList" class="history-list"></ul>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Waste Analytics + Grafik + Eco Tips -->
+                <div class="card">
+                    <div class="card-head analytics-head">
+                        <div>
+                            <span class="step-pill">Langkah 4</span>
+                            <h2>Waste Analytics</h2>
+                            <p>Grafik otomatis memperbarui total sampah berdasarkan periode.</p>
+                        </div>
+
+                        <div class="period-switch" role="group" aria-label="Periode Grafik">
+                            <button type="button" class="period-btn active" data-period="daily">Harian</button>
+                            <button type="button" class="period-btn" data-period="weekly">Mingguan</button>
+                            <button type="button" class="period-btn" data-period="monthly">Bulanan</button>
+                        </div>
+                    </div>
+
+                    <div class="chart-wrapper">
+                        <canvas id="wasteChart" width="520" height="260"></canvas>
+                    </div>
+
+                    <div class="period-summary-bar">
+                        <span>Total Periode Terpilih:</span>
+                        <strong id="periodTotalDisplay">0 g</strong>
+                    </div>
+
+                    <!-- Langkah 5: Evaluasi & Eco Tips -->
+                    <div class="eval-section">
+                        <span class="step-pill">Langkah 5</span>
+                        <h3>Evaluasi & Rekomendasi (Eco Tips)</h3>
+                        <div id="ecoTipsBox" class="eco-tip-card"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian Bawah: Eco Challenge -->
+            <section class="card challenge-card">
+                <div class="challenge-header">
+                    <div>
+                        <span class="step-pill">Fitur 05</span>
+                        <h2>Eco Challenge — Target Pengurangan Sampah</h2>
+                        <p>Tetapkan batas target sampah harian dan pantau progres penguranganmu.</p>
+                    </div>
+
+                    <form id="challengeForm" class="challenge-form">
+                        <label for="targetInput">Target Maks. (gram / hari)</label>
+                        <div class="challenge-input-group">
+                            <input type="number" id="targetInput" min="50" max="50000" step="10" required />
+                            <button type="submit" class="btn btn-primary btn-sm">Simpan Target</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="challenge-progress-box">
+                    <div class="progress-meta">
+                        <span id="challengeStatusText">Memuat progres target...</span>
+                        <strong id="challengePercentText">0%</strong>
+                    </div>
+                    <div class="progress-track-lg">
+                        <div id="challengeProgressBar" class="progress-fill-lg" style="width: 0%;"></div>
+                    </div>
+                    <p id="challengeFeedback" class="challenge-feedback"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="eco.js"></script>
+</body>
+
+</html>
